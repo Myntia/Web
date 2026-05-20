@@ -1,0 +1,1364 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Myntia — La extensión estratégica del agente de seguros</title>
+<meta name="description" content="La extensión de IA que absorbe la operación del agente — respuestas, seguimiento, renovaciones — para que tu tiempo vuelva a la relación, la confianza y el cierre." />
+
+<!-- ── SEO ───────────────────────────────────────────── -->
+<link rel="canonical" href="https://myntia.com.mx/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0F1F16" />
+<meta name="author" content="Myntia" />
+<link rel="alternate" hreflang="es" href="https://myntia.com.mx/" />
+<link rel="alternate" hreflang="en" href="https://myntia.com.mx/en/" />
+<link rel="alternate" hreflang="x-default" href="https://myntia.com.mx/" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Myntia" />
+<meta property="og:locale" content="es_MX" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Myntia — La extensión estratégica del agente de seguros" />
+<meta property="og:description" content="IA por WhatsApp que atiende a tus clientes, da seguimiento y avisa renovaciones para que tu tiempo vuelva al cierre." />
+<meta property="og:url" content="https://myntia.com.mx/" />
+<meta property="og:image" content="https://myntia.com.mx/assets/og-cover.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Myntia — La extensión estratégica del agente de seguros" />
+<meta name="twitter:description" content="IA por WhatsApp que atiende a tus clientes, da seguimiento y avisa renovaciones." />
+<meta name="twitter:image" content="https://myntia.com.mx/assets/og-cover.jpg" />
+
+<!-- Preconnect a fuentes locales (ajusta si usas CDN) -->
+<link rel="preload" href="assets/fonts/Gotham-Book.otf" as="font" type="font/otf" crossorigin />
+
+<!-- Datos estructurados -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Myntia",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web, WhatsApp",
+  "description": "Asistente de IA por WhatsApp para agentes de seguros: atiende clientes existentes, da seguimiento, entrega documentos y avisa renovaciones de pólizas Autos, GMM y Vida.",
+  "url": "https://myntia.com.mx/",
+  "inLanguage": ["es-MX", "en"],
+  "offers": [
+    { "@type": "Offer", "name": "Básico", "price": "1980", "priceCurrency": "MXN" },
+    { "@type": "Offer", "name": "Pro", "price": "4480", "priceCurrency": "MXN" }
+  ],
+  "provider": { "@type": "Organization", "name": "Myntia", "email": "hola@myntia.com.mx", "url": "https://myntia.com.mx/" }
+}
+</script>
+
+<style>
+  /* ─── Brand fonts ─────────────────────────────────────── */
+  @font-face {
+    font-family: "Gotham";
+    src: url("assets/fonts/Gotham-Book.otf") format("opentype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Gotham Condensed";
+    src: url("assets/fonts/GothamCondensed-Bold.woff") format("woff");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  /* ─── Tokens ─────────────────────────────────────────── */
+  :root {
+    --tinta: #0F1F16;
+    --bosque: #1A7A3F;
+    --menta: #2ECC71;
+    --lima: #A8E063;
+    --fresco: #A8F0C6;
+    --papel: #F5F5F3;
+    --line: rgba(15, 31, 22, 0.10);
+    --line-strong: rgba(15, 31, 22, 0.18);
+    --muted: rgba(15, 31, 22, 0.55);
+    --muted-2: rgba(15, 31, 22, 0.35);
+
+    --display: "Gotham Condensed", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --body: "Gotham", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+    --maxw: 1280px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--papel);
+    color: var(--tinta);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  img, svg, video { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+  .display { font-family: var(--display); font-weight: 700; letter-spacing: -0.01em; line-height: 0.95; text-transform: none; }
+  .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  .eyebrow {
+    font-family: var(--display);
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--bosque);
+  }
+
+  .container { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+  @media (min-width: 768px) { .container { padding: 0 40px; } }
+
+  /* ─── Nav ─────────────────────────────────────────── */
+  .nav-wrap {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    display: flex; justify-content: center; padding: 18px 16px;
+    pointer-events: none;
+  }
+  .nav {
+    pointer-events: auto;
+    display: flex; align-items: center; gap: 8px;
+    padding: 7px 7px 7px 18px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: saturate(160%) blur(18px);
+    -webkit-backdrop-filter: saturate(160%) blur(18px);
+    border: 1px solid rgba(15, 31, 22, 0.08);
+    box-shadow: 0 6px 24px -10px rgba(15, 31, 22, 0.18);
+    transition: all .45s cubic-bezier(.2,.7,.2,1);
+  }
+  body.scrolled .nav {
+    background: rgba(15, 31, 22, 0.88);
+    border-color: rgba(245, 245, 243, 0.14);
+    color: var(--papel);
+  }
+  body.scrolled .nav a, body.scrolled .nav .nav-links a { color: rgba(245, 245, 243, 0.72); }
+  body.scrolled .nav a:hover { color: var(--papel); }
+  body.scrolled .nav .lang { background: rgba(245, 245, 243, 0.10); }
+  body.scrolled .nav .lang button[aria-pressed="true"] { background: var(--menta); color: var(--tinta); }
+  body.scrolled .nav .home-mark { color: var(--menta); }
+
+  .nav .home-mark { color: var(--bosque); display: inline-flex; align-items: center; }
+  .nav-links { display: none; gap: 28px; padding: 0 16px; font-size: 13.5px; }
+  .nav-links a { color: rgba(15, 31, 22, 0.72); transition: color .2s; }
+  .nav-links a:hover { color: var(--tinta); }
+  @media (min-width: 900px) { .nav-links { display: flex; } }
+
+  .lang {
+    display: none;
+    align-items: center;
+    background: rgba(15, 31, 22, 0.06);
+    border-radius: 999px;
+    padding: 3px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .lang button {
+    padding: 4px 9px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: rgba(15, 31, 22, 0.55);
+    transition: all .2s;
+  }
+  .lang button[aria-pressed="true"] { background: var(--tinta); color: var(--papel); }
+  @media (min-width: 600px) { .lang { display: inline-flex; } }
+
+  .cta-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--tinta); color: var(--papel);
+    border-radius: 999px;
+    padding: 9px 16px;
+    font-size: 13px; font-weight: 500;
+    transition: transform .2s, box-shadow .2s, background .2s;
+  }
+  .cta-pill:hover { transform: translateY(-1px); box-shadow: 0 10px 30px -10px rgba(15, 31, 22, 0.45); }
+  body.scrolled .nav .cta-pill { background: var(--menta); color: var(--tinta); }
+  .cta-pill .arrow { width: 14px; height: 14px; }
+
+  .menu-btn { display: inline-flex; padding: 8px; }
+  @media (min-width: 900px) { .menu-btn { display: none; } }
+
+  /* ─── Hero ─────────────────────────────────────────── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 80% 50% at 80% 60%, rgba(168, 240, 198, 0.45), transparent 60%),
+      var(--papel);
+  }
+  .hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(var(--tinta) 1px, transparent 1px),
+      linear-gradient(90deg, var(--tinta) 1px, transparent 1px);
+    background-size: 64px 64px;
+    opacity: 0.035;
+    pointer-events: none;
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 40%, black 30%, transparent 80%);
+  }
+  .hero .container {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: 1fr;
+    gap: 56px;
+    padding-top: 130px; padding-bottom: 80px;
+  }
+  @media (min-width: 980px) {
+    .hero .container { padding-top: 150px; padding-bottom: 110px; gap: 72px; }
+  }
+  .hero-top { display: grid; grid-template-columns: 1fr; gap: 48px; align-items: stretch; }
+  @media (min-width: 980px) {
+    .hero-top { grid-template-columns: 6fr 5fr; gap: 56px; }
+    .hero-top > .hero-text { display: flex; flex-direction: column; }
+    .hero-top > .hero-side { align-self: stretch; }
+  }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(15, 31, 22, 0.04);
+    border: 1px solid var(--line);
+    color: var(--bosque);
+    font-size: 10.5px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .badge .dot {
+    width: 6px; height: 6px; border-radius: 999px;
+    background: var(--menta);
+    box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.6);
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.55); }
+    50% { box-shadow: 0 0 0 8px rgba(46, 204, 113, 0); }
+  }
+
+  h1.hero-h1 {
+    font-family: var(--display);
+    font-size: clamp(44px, 7vw, 96px);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin: 22px 0 0;
+  }
+  h1.hero-h1 .dim { color: rgba(15, 31, 22, 0.32); display: block; }
+  h1.hero-h1 .strong { display: block; color: var(--tinta); }
+  h1.hero-h1 .accent { display: block; color: var(--bosque); font-style: italic; }
+
+  .hero-sub {
+    margin-top: 26px;
+    max-width: 480px;
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.55;
+  }
+
+  .hero-ctas { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--tinta); color: var(--papel);
+    border-radius: 999px;
+    padding: 14px 22px;
+    font-size: 14px; font-weight: 500;
+    box-shadow: 0 14px 36px -14px rgba(15, 31, 22, 0.55);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 18px 50px -16px rgba(26, 122, 63, 0.55); background: var(--bosque); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 14px 12px;
+    color: rgba(15, 31, 22, 0.78);
+    font-size: 14px; font-weight: 500;
+  }
+  .btn-ghost:hover { color: var(--tinta); text-decoration: underline; text-underline-offset: 4px; }
+
+  .live-feed { margin-top: 36px; display: grid; gap: 10px; max-width: 520px; padding: 0; list-style: none; }
+  .live-card {
+    display: flex; align-items: center; gap: 12px;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(15, 31, 22, 0.06);
+    border-radius: 16px;
+    padding: 12px 14px;
+    box-shadow: 0 6px 20px -16px rgba(15, 31, 22, 0.4);
+    opacity: 0; transform: translateY(8px);
+    animation: cardIn .6s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .live-card:nth-child(1) { animation-delay: .55s; }
+  .live-card:nth-child(2) { animation-delay: .70s; }
+  .live-card:nth-child(3) { animation-delay: .85s; }
+  .live-card:nth-child(4) { animation-delay: 1.00s; }
+  @keyframes cardIn { to { opacity: 1; transform: translateY(0); } }
+  .live-card .icon-tile {
+    width: 36px; height: 36px; flex-shrink: 0;
+    border-radius: 10px;
+    background: var(--fresco);
+    display: inline-flex; align-items: center; justify-content: center;
+    color: var(--bosque);
+  }
+  .live-card .label { flex: 1; font-size: 13px; color: rgba(15, 31, 22, 0.85); font-weight: 500; }
+  .live-card .ts { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 10.5px; color: rgba(15, 31, 22, 0.45); }
+
+  /* Hero visual — full-width 16:9 */
+  .hero-visual {
+    position: relative;
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 520px;
+    width: 100%;
+    border-radius: 28px;
+    overflow: hidden;
+    background: #0F1F16;
+    box-shadow: 0 40px 80px -40px rgba(15, 31, 22, 0.35);
+  }
+  .hero-visual video, .hero-visual img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: cover;
+    object-position: 84% 50%; 
+  }
+  .hero-visual::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 55%, rgba(15, 31, 22, 0.55));
+  }
+  .hero-visual .overlay {
+    position: absolute; inset: auto 28px 28px 28px;
+    display: flex; justify-content: space-between; align-items: end; gap: 24px;
+    color: var(--papel);
+    z-index: 2;
+  }
+  .hero-visual .overlay .tag {
+    font-family: var(--display);
+    font-size: 10.5px;
+    letter-spacing: 0.28em;
+    color: var(--lima);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .hero-visual .overlay .quote {
+    font-family: var(--display);
+    font-size: clamp(20px, 2.4vw, 32px);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    max-width: 520px;
+  }
+  .hero-visual .overlay .meta {
+    font-family: ui-monospace, monospace; font-size: 11px;
+    color: rgba(245,245,243,0.7);
+    text-align: right;
+    flex-shrink: 0;
+    display: none;
+  }
+  @media (min-width: 760px) { .hero-visual .overlay .meta { display: block; } }
+
+  /* ─── Split statements (Apple-style) ─────────────── */
+  .split {
+    background: var(--tinta);
+    color: var(--papel);
+    padding: clamp(96px, 18vw, 200px) 0;
+    text-align: left;
+  }
+  .split.light { background: var(--papel); color: var(--tinta); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .split .container { max-width: 1080px; }
+  .split .eyebrow { color: var(--menta); margin-bottom: 28px; display: block; }
+  .split.light .eyebrow { color: var(--bosque); }
+  .split-h {
+    font-family: var(--display);
+    font-size: clamp(44px, 8vw, 112px);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  .split-h .dim { color: rgba(245, 245, 243, 0.35); display: block; }
+  .split.light .split-h .dim { color: rgba(15, 31, 22, 0.30); }
+  .split-h .ac { color: var(--menta); display: block; font-style: italic; }
+  .split.light .split-h .ac { color: var(--bosque); }
+  .split-cap { margin-top: 28px; max-width: 560px; color: rgba(245, 245, 243, 0.6); font-size: 16px; }
+  .split.light .split-cap { color: var(--muted); }
+
+  /* ─── Section base ─────────────────────────── */
+  section.bay { padding: clamp(80px, 12vw, 140px) 0; }
+  section.bay.dark { background: var(--tinta); color: var(--papel); }
+  section.bay.dark .eyebrow { color: var(--menta); }
+  section.bay.dark .muted { color: rgba(245, 245, 243, 0.6); }
+
+  .section-head { display: grid; gap: 18px; margin-bottom: 64px; max-width: 920px; }
+  .section-head h2 {
+    font-family: var(--display);
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  .section-head p { color: var(--muted); font-size: 17px; max-width: 600px; margin: 0; }
+  section.bay.dark .section-head p { color: rgba(245, 245, 243, 0.6); }
+
+  /* ─── Problem ─────────────────────────── */
+  .problem-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+  @media (min-width: 900px) { .problem-grid { grid-template-columns: 5fr 7fr; gap: 80px; align-items: start; } }
+  .problem-aside { display: grid; gap: 28px; align-content: start; }
+  .problem-stat {
+    border-top: 1px solid rgba(245, 245, 243, 0.18);
+    padding-top: 24px;
+    display: grid; gap: 6px;
+  }
+  .problem-stat .num {
+    font-family: var(--display);
+    font-size: clamp(56px, 8vw, 96px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--menta);
+  }
+  .problem-stat .lbl { font-size: 13px; color: rgba(245, 245, 243, 0.65); max-width: 240px; }
+  .problem-mini {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    border-top: 1px solid rgba(245,245,243,0.10);
+    padding-top: 24px;
+  }
+  .problem-mini .cell .v { font-family: var(--display); font-size: 36px; line-height: 1; letter-spacing: -0.02em; color: var(--lima); }
+  .problem-mini .cell .l { font-size: 12.5px; color: rgba(245,245,243,0.55); margin-top: 8px; max-width: 200px; line-height: 1.4; }
+  .problem-quote {
+    border-top: 1px solid rgba(245,245,243,0.10);
+    padding-top: 24px;
+    font-family: var(--display);
+    font-size: 17px;
+    line-height: 1.35;
+    color: rgba(245,245,243,0.85);
+    max-width: 380px;
+    position: relative;
+  }
+  .problem-quote::before { content: "“"; color: var(--menta); margin-right: 4px; font-size: 28px; line-height: 0; vertical-align: -10px; }
+  .problem-quote .cite { display: block; margin-top: 12px; font-family: ui-monospace, monospace; font-size: 11px; color: rgba(245,245,243,0.4); letter-spacing: 0.14em; text-transform: uppercase; }
+  .problem-list { display: grid; gap: 18px; }
+  .problem-list li {
+    list-style: none;
+    padding: 22px 0;
+    border-top: 1px solid rgba(245, 245, 243, 0.14);
+    display: grid; grid-template-columns: 56px 1fr; gap: 18px; align-items: baseline;
+  }
+  .problem-list li:last-child { border-bottom: 1px solid rgba(245, 245, 243, 0.14); }
+  .problem-list .idx { font-family: ui-monospace, monospace; font-size: 12px; color: rgba(245, 245, 243, 0.4); padding-top: 6px; }
+  .problem-list .pl-h { font-family: var(--display); font-size: 22px; letter-spacing: -0.01em; line-height: 1.1; margin: 0 0 6px; }
+  .problem-list .pl-c { color: rgba(245, 245, 243, 0.6); font-size: 15px; max-width: 520px; margin: 0; }
+
+  /* ─── Solution / cards ─────────────────────── */
+  .sol-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 760px) { .sol-grid { grid-template-columns: repeat(3, 1fr); } }
+  .sol-card {
+    background: var(--papel);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 28px;
+    display: grid;
+    grid-template-rows: auto auto auto 1fr auto;
+    min-height: 360px;
+    transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, border-color .35s;
+  }
+  .sol-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(26, 122, 63, 0.4);
+    box-shadow: 0 30px 60px -30px rgba(15, 31, 22, 0.20);
+  }
+  .sol-card .kicker {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--display);
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--bosque);
+  }
+  .sol-card .kicker::before { content: ""; width: 6px; height: 6px; border-radius: 999px; background: var(--menta); }
+  .sol-card h3 { font-family: var(--display); font-size: 30px; line-height: 1.05; letter-spacing: -0.01em; margin: 14px 0 10px; }
+  .sol-card .badge-sub { display: inline-block; font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--fresco); color: var(--bosque); font-weight: 500; }
+  .sol-card p { color: var(--muted); font-size: 15px; margin: 18px 0 0; }
+  .sol-card .foot { display: flex; align-items: center; justify-content: space-between; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted-2); }
+
+  /* ─── Features bento (dark) ─────────────────────── */
+  .feat-bento {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  @media (min-width: 900px) {
+    .feat-bento {
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: minmax(260px, auto);
+      gap: 20px;
+    }
+    .feat-bento .b1 { grid-column: span 2; grid-row: span 2; }
+  }
+  .feat-cell {
+    position: relative;
+    background: rgba(245, 245, 243, 0.025);
+    border: 1px solid rgba(245, 245, 243, 0.10);
+    border-radius: 24px;
+    padding: 28px;
+    display: flex; flex-direction: column; gap: 14px;
+    transition: background .3s, border-color .3s;
+    overflow: hidden;
+  }
+  .feat-cell:hover { background: rgba(46, 204, 113, 0.04); border-color: rgba(46, 204, 113, 0.25); }
+  .feat-cell .num {
+    position: absolute; top: 22px; right: 26px;
+    font-family: ui-monospace, monospace;
+    font-size: 11px; color: rgba(245,245,243,0.30);
+    letter-spacing: 0.16em;
+  }
+  .feat-cell .ico {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    background: rgba(46, 204, 113, 0.06);
+    border: 1px solid rgba(46, 204, 113, 0.25);
+    color: var(--menta);
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .feat-cell h4 { font-family: var(--display); font-size: 24px; letter-spacing: -0.01em; line-height: 1.1; margin: 0; }
+  .feat-cell p { color: rgba(245, 245, 243, 0.55); font-size: 14.5px; margin: 0; max-width: 380px; }
+  .feat-cell .body-bottom { margin-top: auto; }
+
+  /* Dashboard inside b1 */
+  .dash-mini {
+    margin-top: auto;
+    border: 1px solid rgba(245, 245, 243, 0.12);
+    border-radius: 16px;
+    padding: 18px 20px;
+    background: linear-gradient(180deg, rgba(46, 204, 113, 0.05), rgba(46, 204, 113, 0));
+  }
+  .dash-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .dash-head .lbl { font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(245,245,243,0.5); }
+  .dash-head .live { font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--menta); display: inline-flex; align-items: center; gap: 6px; }
+  .dash-head .live::before { content: ""; width: 6px; height: 6px; border-radius: 999px; background: var(--menta); animation: pulse 1.8s ease-in-out infinite; }
+  .dash-mini .big { display: flex; align-items: baseline; gap: 12px; }
+  .dash-mini .big .v { font-family: var(--display); font-size: 56px; line-height: 1; letter-spacing: -0.02em; }
+  .dash-mini .big .delta { font-size: 13px; color: var(--lima); }
+  .dash-mini svg.spark { display: block; width: 100%; height: 64px; margin: 8px 0 12px; }
+  .dash-foot { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding-top: 12px; border-top: 1px solid rgba(245,245,243,0.08); }
+  .dash-foot .col .l { font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(245,245,243,0.4); margin-bottom: 4px; }
+  .dash-foot .col .v { font-family: var(--display); font-size: 22px; letter-spacing: -0.01em; }
+  .dash-foot .col .v small { font-family: var(--body); font-size: 12px; color: var(--menta); margin-left: 4px; }
+
+  /* ─── Trust ─────────────────────────── */
+  .trust { padding: clamp(64px, 8vw, 96px) 0; background: var(--papel); border-top: 1px solid var(--line); }
+  .trust-grid { display: grid; grid-template-columns: 1fr; gap: 32px; }
+  @media (min-width: 900px) { .trust-grid { grid-template-columns: repeat(4, 1fr); } }
+  .trust-stat .v { font-family: var(--display); font-size: clamp(40px, 5vw, 64px); line-height: 1; letter-spacing: -0.02em; color: var(--bosque); }
+  .trust-stat .l { color: var(--muted); font-size: 14px; margin-top: 10px; max-width: 220px; }
+  .trust-tag { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted-2); font-family: ui-monospace, monospace; }
+
+  /* ─── Pricing ─────────────────────────── */
+  .pricing-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 900px) { .pricing-grid { grid-template-columns: repeat(3, 1fr); align-items: stretch; } }
+  .price-card {
+    background: var(--papel);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 32px;
+    display: flex; flex-direction: column; gap: 16px;
+    position: relative;
+  }
+  .price-card.feat {
+    background: var(--tinta);
+    color: var(--papel);
+    border-color: transparent;
+    box-shadow: 0 40px 80px -30px rgba(15, 31, 22, 0.45);
+  }
+  .price-card.feat .muted-c { color: rgba(245, 245, 243, 0.6); }
+  .price-card .name { font-family: var(--display); font-size: 22px; letter-spacing: -0.01em; }
+  .price-card .price { font-family: var(--display); font-size: 56px; letter-spacing: -0.02em; line-height: 1; }
+  .price-card .per { font-size: 13px; color: var(--muted); }
+  .price-card.feat .per { color: rgba(245, 245, 243, 0.6); }
+  .price-card ul { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 10px; }
+  .price-card li { font-size: 14px; display: grid; grid-template-columns: 18px 1fr; gap: 10px; color: rgba(15, 31, 22, 0.78); }
+  .price-card.feat li { color: rgba(245, 245, 243, 0.85); }
+  .price-card li svg { color: var(--bosque); margin-top: 3px; }
+  .price-card.feat li svg { color: var(--menta); }
+  .price-card .cta {
+    margin-top: auto;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 14px 18px;
+    border-radius: 999px;
+    background: var(--tinta); color: var(--papel);
+    font-weight: 500; font-size: 14px;
+    transition: transform .2s, background .2s;
+  }
+  .price-card .cta:hover { transform: translateY(-1px); background: var(--bosque); }
+  .price-card.feat .cta { background: var(--menta); color: var(--tinta); }
+  .price-card.feat .cta:hover { background: var(--lima); }
+  .price-card .badge-tag {
+    position: absolute; top: 18px; right: 18px;
+    font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 999px; background: var(--menta); color: var(--tinta); font-weight: 500;
+  }
+  .price-card .muted-c { color: var(--muted); font-size: 14px; }
+
+  /* ─── FAQ ─────────────────────────── */
+  .faq-list { display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .faq-item { border-bottom: 1px solid var(--line); }
+  .faq-item summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 24px 0;
+    display: grid; grid-template-columns: 110px 1fr 24px; gap: 24px; align-items: baseline;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item .axis { font-family: ui-monospace, monospace; font-size: 11px; color: var(--muted-2); letter-spacing: 0.14em; text-transform: uppercase; }
+  .faq-item .q { font-family: var(--display); font-size: clamp(22px, 2.4vw, 28px); line-height: 1.15; letter-spacing: -0.01em; }
+  .faq-item .toggle {
+    width: 24px; height: 24px; display: inline-grid; place-items: center;
+    border-radius: 999px; background: rgba(15, 31, 22, 0.05);
+    transition: transform .25s, background .25s;
+  }
+  .faq-item[open] .toggle { transform: rotate(45deg); background: var(--menta); color: var(--tinta); }
+  .faq-item .a {
+    padding: 0 0 28px 134px;
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 760px;
+    line-height: 1.6;
+  }
+  @media (max-width: 720px) {
+    .faq-item summary { grid-template-columns: 1fr 24px; gap: 14px; }
+    .faq-item summary .axis { display: none; }
+    .faq-item .a { padding-left: 0; }
+  }
+
+  /* ─── Final CTA ─────────────────────── */
+  .final-cta {
+    background:
+      radial-gradient(ellipse 60% 80% at 50% 100%, rgba(46, 204, 113, 0.25), transparent 70%),
+      var(--tinta);
+    color: var(--papel);
+    padding: clamp(96px, 14vw, 160px) 0 clamp(72px, 10vw, 120px);
+    text-align: center;
+  }
+  .final-cta .container { max-width: 980px; }
+  .final-cta .eyebrow { color: var(--menta); margin-bottom: 28px; }
+  .final-cta h2 {
+    font-family: var(--display);
+    font-size: clamp(48px, 8vw, 120px);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  .final-cta h2 .dim { color: rgba(245, 245, 243, 0.32); display: block; }
+  .final-cta h2 .ac { color: var(--menta); display: block; font-style: italic; }
+  .final-cta p { color: rgba(245, 245, 243, 0.6); font-size: 17px; margin: 28px auto 0; max-width: 540px; }
+  .final-cta .ctas { margin-top: 36px; display: inline-flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .final-cta .btn-primary { background: var(--menta); color: var(--tinta); }
+  .final-cta .btn-primary:hover { background: var(--lima); }
+  .final-cta .btn-ghost { color: rgba(245,245,243,0.8); }
+  .final-cta .btn-ghost:hover { color: var(--papel); }
+
+  /* ─── Footer ─────────────────────── */
+  footer.site {
+    background: var(--tinta);
+    color: rgba(245, 245, 243, 0.7);
+    padding: 80px 0 40px;
+    border-top: 1px solid rgba(245, 245, 243, 0.08);
+  }
+  .footer-grid { display: grid; grid-template-columns: 1fr; gap: 48px; }
+  @media (min-width: 900px) { .footer-grid { grid-template-columns: 2fr repeat(4, 1fr); } }
+  .footer-brand .lock { color: var(--papel); margin-bottom: 18px; height: 28px; }
+  .footer-brand .tag { font-size: 14px; max-width: 320px; margin-bottom: 24px; }
+  .footer-col h5 { font-family: var(--display); font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(245, 245, 243, 0.45); margin: 0 0 16px; }
+  .footer-col a { display: block; padding: 6px 0; font-size: 14px; color: rgba(245, 245, 243, 0.7); transition: color .2s; }
+  .footer-col a:hover { color: var(--papel); }
+  .footer-bottom { margin-top: 64px; padding-top: 24px; border-top: 1px solid rgba(245, 245, 243, 0.08); display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 12px; color: rgba(245, 245, 243, 0.4); font-family: ui-monospace, monospace; }
+
+  /* ─── Lang switching ─────────────────── */
+  body[data-lang="es"] [data-lang="en"] { display: none; }
+  body[data-lang="en"] [data-lang="es"] { display: none; }
+
+  /* ─── Mobile menu ─────────────────── */
+  .mobile-menu {
+    position: fixed; inset: 0; z-index: 100;
+    background: var(--tinta); color: var(--papel);
+    padding: 28px;
+    display: none;
+    flex-direction: column;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu .top { display: flex; justify-content: space-between; align-items: center; }
+  .mobile-menu nav { display: flex; flex-direction: column; gap: 28px; margin-top: 56px; }
+  .mobile-menu nav a { font-family: var(--display); font-size: 32px; letter-spacing: -0.01em; color: var(--papel); }
+
+  /* ─── Boot veil ─────────────────────── */
+  #boot {
+    position: fixed; inset: 0; z-index: 200;
+    background: var(--papel);
+    display: grid; place-items: center;
+    transition: opacity .6s ease .15s;
+  }
+  #boot.gone { opacity: 0; pointer-events: none; }
+  #boot svg { width: 56px; height: 56px; color: var(--bosque); animation: pulseB 1.4s ease-in-out infinite; }
+  @keyframes pulseB { 0%, 100% { opacity: .35; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.04); } }
+
+  /* tiny utilities */
+  .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+</style>
+</head>
+<body data-lang="es">
+
+<!-- BOOT VEIL -->
+<div id="boot" aria-hidden="true">
+  <svg viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+    <path d="M540,219.12s-296.83,221.9-296.83,385.84c0,131.68,85.77,185.88,204.48,202.11,28.48,3.9,55.06,16.53,75.39,36.86l16.96,16.96,16.96-16.96c20.33-20.33,46.91-32.96,75.39-36.86,118.71-16.23,204.48-70.43,204.48-202.11,0-163.93-296.83-385.84-296.83-385.84ZM540,743.6l-10.29-10.29c-12.34-12.33-28.46-20-45.75-22.36-72.03-9.85-124.07-42.74-124.07-122.63,0-99.47,180.11-234.11,180.11-234.11v389.4ZM640.4,646.83c-14.9,0-26.98-28.48-26.98-63.61s12.08-63.61,26.98-63.61,26.98,28.48,26.98,63.61-12.08,63.61-26.98,63.61Z"/>
+    <ellipse cx="456.5" cy="583.22" rx="26.98" ry="63.61"/>
+  </svg>
+</div>
+
+<!-- NAV -->
+<div class="nav-wrap">
+  <div class="nav" role="navigation" aria-label="Primary">
+    <a href="#top" class="home-mark" aria-label="Myntia home">
+      <svg width="22" height="22" viewBox="0 0 1080 1080" fill="currentColor" aria-hidden="true">
+        <path d="M540,219.12s-296.83,221.9-296.83,385.84c0,131.68,85.77,185.88,204.48,202.11,28.48,3.9,55.06,16.53,75.39,36.86l16.96,16.96,16.96-16.96c20.33-20.33,46.91-32.96,75.39-36.86,118.71-16.23,204.48-70.43,204.48-202.11,0-163.93-296.83-385.84-296.83-385.84ZM540,743.6l-10.29-10.29c-12.34-12.33-28.46-20-45.75-22.36-72.03-9.85-124.07-42.74-124.07-122.63,0-99.47,180.11-234.11,180.11-234.11v389.4ZM640.4,646.83c-14.9,0-26.98-28.48-26.98-63.61s12.08-63.61,26.98-63.61,26.98,28.48,26.98,63.61-12.08,63.61-26.98,63.61Z"/>
+        <ellipse cx="456.5" cy="583.22" rx="26.98" ry="63.61"/>
+      </svg>
+    </a>
+    <div class="nav-links">
+      <a href="#producto"><span data-lang="es">Producto</span><span data-lang="en">Product</span></a>
+      <a href="#precios"><span data-lang="es">Precios</span><span data-lang="en">Pricing</span></a>
+      <a href="#recursos"><span data-lang="es">Recursos</span><span data-lang="en">Resources</span></a>
+      <a href="#soporte"><span data-lang="es">Soporte</span><span data-lang="en">Support</span></a>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set-lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a href="#contact" class="cta-pill">
+      <span data-lang="es">Agendar demo</span><span data-lang="en">Book demo</span>
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <div class="top">
+    <svg width="36" height="36" viewBox="0 0 1080 1080" fill="var(--menta)" aria-hidden="true">
+      <path d="M540,219.12s-296.83,221.9-296.83,385.84c0,131.68,85.77,185.88,204.48,202.11,28.48,3.9,55.06,16.53,75.39,36.86l16.96,16.96,16.96-16.96c20.33-20.33,46.91-32.96,75.39-36.86,118.71-16.23,204.48-70.43,204.48-202.11,0-163.93-296.83-385.84-296.83-385.84Z"/>
+    </svg>
+    <button id="menuClose" aria-label="Close" style="color:var(--papel); padding: 8px;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <nav>
+    <a href="#producto"><span data-lang="es">Producto</span><span data-lang="en">Product</span></a>
+    <a href="#precios"><span data-lang="es">Precios</span><span data-lang="en">Pricing</span></a>
+    <a href="#recursos"><span data-lang="es">Recursos</span><span data-lang="en">Resources</span></a>
+    <a href="#soporte"><span data-lang="es">Soporte</span><span data-lang="en">Support</span></a>
+    <a href="#contact" class="cta-pill" style="align-self:flex-start; margin-top: 16px;">
+      <span data-lang="es">Agendar demo</span><span data-lang="en">Book demo</span>
+    </a>
+  </nav>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top" data-section="hero">
+  <div class="container">
+    <div class="hero-top">
+    <div class="hero-text">
+      <span class="badge"><span class="dot"></span><span data-lang="es">PARA AGENTES DE SEGUROS · LATAM</span><span data-lang="en">FOR INSURANCE AGENTS · LATAM</span></span>
+
+      <h1 class="hero-h1" data-lang="es">
+        <span class="dim">Mientras tú cierras,</span>
+        <span class="strong">Myntia responde.</span>
+        <span class="accent">Sin parar.</span>
+      </h1>
+      <h1 class="hero-h1" data-lang="en">
+        <span class="dim">While you close,</span>
+        <span class="strong">Myntia answers.</span>
+        <span class="accent">Without stopping.</span>
+      </h1>
+
+      <p class="hero-sub" data-lang="es">La extensión de IA que absorbe la operación del agente — respuestas, seguimiento, renovaciones — para que tu tiempo vuelva a la relación, la confianza y el cierre.</p>
+      <p class="hero-sub" data-lang="en">The AI extension that absorbs the agent's operation — replies, follow-up, renewals — so your time returns to the relationship, the trust, and the close.</p>
+
+      <div class="hero-ctas">
+        <a href="#contact" class="btn-primary">
+          <span data-lang="es">Agendar demo</span><span data-lang="en">Book a demo</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a href="#producto" class="btn-ghost">
+          <span data-lang="es">Ver cómo funciona</span><span data-lang="en">See how it works</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </div>
+
+      <ul class="live-feed" aria-label="Live activity">
+        <li class="live-card">
+          <div class="icon-tile"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+          <span class="label" data-lang="es">Respondiendo en WhatsApp</span><span class="label" data-lang="en">Replying on WhatsApp</span>
+          <span class="ts">· now</span>
+        </li>
+        <li class="live-card">
+          <div class="icon-tile"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
+          <span class="label" data-lang="es">Recordando renovación a 5 clientes</span><span class="label" data-lang="en">Reminding 5 clients of renewals</span>
+          <span class="ts">· 09:42</span>
+        </li>
+        <li class="live-card">
+          <div class="icon-tile"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></div>
+          <span class="label" data-lang="es">Seguimiento de póliza GMM-2842</span><span class="label" data-lang="en">Following up policy GMM-2842</span>
+          <span class="ts">· 11:15</span>
+        </li>
+        <li class="live-card">
+          <div class="icon-tile"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16V8"/><path d="M11 16v-5"/><path d="M15 16v-3"/><path d="M19 16V6"/></svg></div>
+          <span class="label" data-lang="es">Reporte semanal listo</span><span class="label" data-lang="en">Weekly report ready</span>
+          <span class="ts">· Mon</span>
+        </li>
+      </ul>
+
+    </div>
+
+    <div class="hero-side">
+      <div class="hero-visual" style="opacity: 0.7">
+        <video autoplay muted loop playsinline poster="assets/hero-poster.jpg">
+          <source src="assets/hero.mp4" type="video/mp4" />
+        </video>
+        <div class="overlay">
+          <div>
+            <div class="tag">MYNTIA</div>
+            <div class="quote" data-lang="es">Una operación silenciosa, en paralelo a la tuya.</div>
+            <div class="quote" data-lang="en">A silent operation, in parallel to yours.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPLIT 1 (light) -->
+<section class="split light" data-section="split1">
+  <div class="container">
+    <span class="eyebrow">01 · <span data-lang="es">Continuidad</span><span data-lang="en">Continuity</span></span>
+    <h2 class="split-h" data-lang="es">
+      <span class="dim">Mientras tú duermes,</span>
+      <span class="ac">Myntia trabaja.</span>
+    </h2>
+    <h2 class="split-h" data-lang="en">
+      <span class="dim">While you sleep,</span>
+      <span class="ac">Myntia works.</span>
+    </h2>
+    <p class="split-cap" data-lang="es">Continuidad operativa sin perder el toque humano. El agente sigue presente — incluso cuando no está.</p>
+    <p class="split-cap" data-lang="en">Operational continuity without losing the human touch. The agent stays present — even when they aren't.</p>
+  </div>
+</section>
+
+<!-- PROBLEM (dark) -->
+<section class="bay dark" id="producto" data-section="problem">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow"><span data-lang="es">El problema</span><span data-lang="en">The problem</span></span>
+      <h2 data-lang="es">Tu negocio no escala porque tu atención no escala.</h2>
+      <h2 data-lang="en">Your business doesn't scale because your attention doesn't.</h2>
+      <p class="muted" data-lang="es">Mensajes sin responder. Renovaciones perdidas. Clientes que solo escuchan al agente cuando llega el cobro. La operación se lleva el tiempo que debería construir cartera — y cuando intentas escalar, te conviertes en una factura con piernas.</p>
+      <p class="muted" data-lang="en">Unanswered messages. Lost renewals. Clients who only hear from their agent at billing time. Operations eat the time that should build the book — and when you try to scale, you turn into a billing machine with legs.</p>
+    </div>
+
+    <div class="problem-grid">
+      <div class="problem-aside">
+        <div class="problem-stat">
+          <div class="num">68<span style="color:rgba(245,245,243,0.4); font-size:0.5em;">%</span></div>
+          <div class="lbl" data-lang="es">de renovaciones pierden contacto antes del cobro.</div>
+          <div class="lbl" data-lang="en">of renewals lose contact before billing.</div>
+        </div>
+        <div class="problem-mini">
+          <div class="cell">
+            <div class="v" style="font-size: 46px">3.4h</div>
+            <div class="l" data-lang="es">al día en operación manual.</div>
+            <div class="l" data-lang="en">per day in manual operations.</div>
+          </div>
+          <div class="cell">
+            <div class="v" style="font-size: 47px">2 de 5</div>
+            <div class="l" data-lang="es">mensajes nocturnos no se contestan.</div>
+            <div class="l" data-lang="en">night-time messages go unanswered.</div>
+          </div>
+        </div>
+        <p class="problem-quote" data-lang="es">El cliente no se va por el precio. Se va por el silencio.<span class="cite">— Agente, Monterrey</span></p>
+        <p class="problem-quote" data-lang="en">The client doesn't leave over price. They leave over silence.<span class="cite">— Agent, Monterrey</span></p>
+      </div>
+      <ul class="problem-list">
+        <li>
+          <span class="idx">01</span>
+          <div>
+            <h3 class="pl-h" data-lang="es">Mensajes sin responder</h3>
+            <h3 class="pl-h" data-lang="en">Unanswered messages</h3>
+            <p class="pl-c" data-lang="es">El cliente escribe a las 22:00 y se enfría hasta el día siguiente. La duda no espera.</p>
+            <p class="pl-c" data-lang="en">A client writes at 10pm and goes cold by morning. Doubt doesn't wait.</p>
+          </div>
+        </li>
+        <li>
+          <span class="idx">02</span>
+          <div>
+            <h3 class="pl-h" data-lang="es">Renovaciones perdidas</h3>
+            <h3 class="pl-h" data-lang="en">Lost renewals</h3>
+            <p class="pl-c" data-lang="es">El recordatorio no llegó. La póliza tampoco se renovó. La cartera se erosiona en silencio.</p>
+            <p class="pl-c" data-lang="en">The reminder never came. Neither did the renewal. The book erodes quietly.</p>
+          </div>
+        </li>
+        <li>
+          <span class="idx">03</span>
+          <div>
+            <h3 class="pl-h" data-lang="es">Atención reactiva</h3>
+            <h3 class="pl-h" data-lang="en">Reactive attention</h3>
+            <p class="pl-c" data-lang="es">Tu cliente solo te escucha cuando llega el cobro. Cuando hablas, ya es tarde.</p>
+            <p class="pl-c" data-lang="en">Your client only hears from you at billing time. When you call, it's already late.</p>
+          </div>
+        </li>
+        <li>
+          <span class="idx">04</span>
+          <div>
+            <h3 class="pl-h" data-lang="es">Operación que come tiempo</h3>
+            <h3 class="pl-h" data-lang="en">Operation that eats time</h3>
+            <p class="pl-c" data-lang="es">Estás contestando dudas básicas en lugar de cerrar la siguiente póliza.</p>
+            <p class="pl-c" data-lang="en">You're answering basic questions instead of closing the next policy.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SPLIT 2 -->
+<section class="split" data-section="split2">
+  <div class="container">
+    <span class="eyebrow">02 · <span data-lang="es">La promesa</span><span data-lang="en">The promise</span></span>
+    <h2 class="split-h" data-lang="es">
+      <span class="dim" style="font-size: 87px">No reemplazamos al agente.</span>
+      <span class="ac" style="font-size: 87px">Lo multiplicamos.</span>
+    </h2>
+    <h2 class="split-h" data-lang="en">
+      <span class="dim">We don't replace the agent.</span>
+      <span class="ac">We multiply them.</span>
+    </h2>
+    <p class="split-cap" data-lang="es">Acciones paralelas concretas sobre promesas abstractas. Tu cliente ya recibió el recordatorio.</p>
+    <p class="split-cap" data-lang="en">Concrete parallel actions over abstract promises. Your client already got the reminder.</p>
+  </div>
+</section>
+
+<!-- SOLUTION (light) -->
+<section class="bay" data-section="solution">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow"><span data-lang="es">El motor paralelo</span><span data-lang="en">The parallel engine</span></span>
+      <h2 data-lang="es" style="font-size: 6px">Mientras tú haces esto, Myntia hace esto.</h2>
+      <h2 data-lang="en">While you do this, Myntia does that.</h2>
+    </div>
+
+    <div class="sol-grid">
+      <article class="sol-card">
+        <span class="kicker"><span data-lang="es">Tiempo real</span><span data-lang="en">Real time</span></span>
+        <h3 data-lang="es">Responde en segundos</h3>
+        <h3 data-lang="en">Answers in seconds</h3>
+        <span class="badge-sub">24 / 7</span>
+        <p data-lang="es">Atendido al instante con la marca del agente — no con un bot genérico.</p>
+        <p data-lang="en">Answered instantly with the agent's brand — not a generic bot.</p>
+        <div class="foot"><span class="mono">resp.time · 18s</span><span data-lang="es">WhatsApp · Mail</span><span data-lang="en">WhatsApp · Mail</span></div>
+      </article>
+
+      <article class="sol-card">
+        <span class="kicker"><span data-lang="es">Sostén</span><span data-lang="en">Sustain</span></span>
+        <h3 data-lang="es">Da seguimiento</h3>
+        <h3 data-lang="en">Follows up</h3>
+        <span class="badge-sub" data-lang="es">Sin huecos</span><span class="badge-sub" data-lang="en">No gaps</span>
+        <p data-lang="es">Contacto programado que sostiene la relación incluso cuando tú no estás.</p>
+        <p data-lang="en">Scheduled contact that sustains the relationship even when you aren't there.</p>
+        <div class="foot"><span class="mono">cadence · 7d / 14d / 30d</span><span data-lang="es">Auto · GMM · Vida</span><span data-lang="en">Auto · GMM · Life</span></div>
+      </article>
+
+      <article class="sol-card">
+        <span class="kicker"><span data-lang="es">Renovación</span><span data-lang="en">Renewal</span></span>
+        <h3 data-lang="es">Sostiene la relación</h3>
+        <h3 data-lang="en">Holds the relationship</h3>
+        <span class="badge-sub" data-lang="es">Antes del cobro</span><span class="badge-sub" data-lang="en">Before billing</span>
+        <p data-lang="es">Avisos a 30 y 15 días antes de cada renovación. El cobro deja de ser sorpresa.</p>
+        <p data-lang="en">Notices 30 and 15 days before each renewal. Billing stops being a surprise.</p>
+        <div class="foot"><span class="mono">notice · −30d / −15d</span><span data-lang="es">Auto-renovación</span><span data-lang="en">Auto-renew</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES (dark) -->
+<section class="bay dark" id="capabilities" data-section="features">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow"><span data-lang="es">Capacidades</span><span data-lang="en">Capabilities</span></span>
+      <h2 data-lang="es" style="font-size: 67px">Una operación silenciosa, en paralelo a la tuya.</h2>
+      <h2 data-lang="en">A silent operation, in parallel to yours.</h2>
+    </div>
+
+    <div class="feat-bento">
+      <div class="feat-cell b1">
+        <span class="num">01</span>
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h4 data-lang="es">WhatsApp 24/7 en tiempo real</h4>
+        <h4 data-lang="en">WhatsApp 24/7 in real time</h4>
+        <p data-lang="es">FAQs, info de pólizas, entrega de documentos — atendido al instante con la marca del agente.</p>
+        <p data-lang="en">FAQs, policy info, document delivery — instantly answered with the agent's brand.</p>
+
+        <div class="dash-mini">
+          <div class="dash-head">
+            <div class="lbl"><span data-lang="es">Conversaciones esta semana</span><span data-lang="en">Conversations this week</span></div>
+            <div class="live">Live</div>
+          </div>
+          <div class="big">
+            <div class="v">1,247</div>
+            <div class="delta">+24% WoW</div>
+          </div>
+          <svg class="spark" viewBox="0 0 320 64" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2ECC71" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#2ECC71" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M0,48 L20,42 L40,46 L60,38 L80,40 L100,28 L120,32 L140,22 L160,24 L180,14 L200,18 L220,22 L240,16 L260,20 L280,12 L300,18 L320,14 L320,64 L0,64 Z" fill="url(#sparkFill)"/>
+            <path d="M0,48 L20,42 L40,46 L60,38 L80,40 L100,28 L120,32 L140,22 L160,24 L180,14 L200,18 L220,22 L240,16 L260,20 L280,12 L300,18 L320,14" stroke="#2ECC71" stroke-width="1.5" fill="none"/>
+            <circle cx="180" cy="14" r="3" fill="#A8E063"/>
+          </svg>
+          <div class="dash-foot">
+            <div class="col"><div class="l"><span data-lang="es">Renovaciones</span><span data-lang="en">Renewals</span></div><div class="v">42<small>+12%</small></div></div>
+            <div class="col"><div class="l"><span data-lang="es">Pólizas activas</span><span data-lang="en">Active policies</span></div><div class="v">318</div></div>
+            <div class="col"><div class="l"><span data-lang="es">Tiempo respuesta</span><span data-lang="en">Response time</span></div><div class="v">18s</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feat-cell b2">
+        <span class="num">02</span>
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></div>
+        <h4 data-lang="es">Sistema de seguimiento automático</h4>
+        <h4 data-lang="en">Automatic follow-up system</h4>
+        <p data-lang="es">Contacto programado que mantiene presencia sin esfuerzo manual.</p>
+        <p data-lang="en">Scheduled contact that maintains presence without manual effort.</p>
+      </div>
+
+      <div class="feat-cell b3">
+        <span class="num">03</span>
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
+        <h4 data-lang="es">Alertas de renovación y pago</h4>
+        <h4 data-lang="en">Renewal & payment alerts</h4>
+        <p data-lang="es">Avisa al cliente 30 y 15 días antes. El cobro se vuelve servicio.</p>
+        <p data-lang="en">Alerts the client 30 and 15 days ahead. Billing becomes service.</p>
+      </div>
+
+      <div class="feat-cell b4">
+        <span class="num">04</span>
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></div>
+        <h4 data-lang="es">Gestión multi-póliza</h4>
+        <h4 data-lang="en">Multi-policy management</h4>
+        <p data-lang="es">Auto, GMM y vida del mismo cliente. Sin confusión, sin huecos.</p>
+        <p data-lang="en">Auto, GMM, and life for the same client. No confusion, no gaps.</p>
+      </div>
+
+      <div class="feat-cell b5">
+        <span class="num">05</span>
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16V8"/><path d="M11 16v-5"/><path d="M15 16v-3"/></svg></div>
+        <h4 data-lang="es">CRM + analítica (Pro)</h4>
+        <h4 data-lang="en">CRM + analytics (Pro)</h4>
+        <p data-lang="es">Panel de gestión con reportes, análisis y recomendaciones estratégicas.</p>
+        <p data-lang="en">Management panel with reports, analysis, and strategic recommendations.</p>
+      </div>
+
+      <div class="feat-cell b6">
+        <span class="num">06</span>
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/></svg></div>
+        <h4 data-lang="es">Implementación en 72 horas</h4>
+        <h4 data-lang="en">72-hour implementation</h4>
+        <p data-lang="es">Configuración personalizada, integración WhatsApp + Google + semana de prueba.</p>
+        <p data-lang="en">Custom config, WhatsApp + Google integration, plus a trial week.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPLIT 3 -->
+<section class="split light" data-section="split3" style="padding: 80px 0px">
+  <div class="container">
+    <span class="eyebrow">03 · <span data-lang="es">El retorno</span><span data-lang="en">The return</span></span>
+    <h2 class="split-h" data-lang="es">
+      <span class="dim" style="font-size: 85px">Devolvemos el tiempo</span>
+      <span class="ac" style="font-size: 85px">que ya estaba perdido.</span>
+    </h2>
+    <h2 class="split-h" data-lang="en">
+      <span class="dim">We give back the time</span>
+      <span class="ac">that was already lost.</span>
+    </h2>
+    <p class="split-cap" data-lang="es">No promete más horas — recupera las que la operación se llevaba.</p>
+    <p class="split-cap" data-lang="en">It doesn't promise more hours — it reclaims the ones operations were taking.</p>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust" id="recursos" data-section="trust">
+  <div class="container">
+    <div class="section-head" style="margin-bottom: 48px;">
+      <span class="eyebrow"><span data-lang="es">Confianza estructural</span><span data-lang="en">Structural trust</span></span>
+      <h2 data-lang="es">Construido para sostener cartera, no para presumir.</h2>
+      <h2 data-lang="en">Built to sustain your clients, not to show off.</h2>
+    </div>
+    <div class="trust-grid">
+      <div class="trust-stat"><div class="v" style="font-size: 80px">72h</div><div class="l" data-lang="es">de la firma al primer mensaje en producción.</div><div class="l" data-lang="en">from sign-off to first message in production.</div></div>
+      <div class="trust-stat"><div class="v" style="font-size: 80px">18s</div><div class="l" data-lang="es">tiempo medio de respuesta en WhatsApp.</div><div class="l" data-lang="en">median response time on WhatsApp.</div></div>
+      <div class="trust-stat"><div class="v" style="font-size: 80px">+34%</div><div class="l" data-lang="es">de retención de cartera el primer trimestre.</div><div class="l" data-lang="en">book retention lift in the first quarter.</div></div>
+      <div class="trust-stat"><div class="v">AES‑256</div><div class="l" data-lang="es">cifrado en reposo. TLS 1.3 en tránsito. Servidores LATAM.</div><div class="l" data-lang="en">at rest. TLS 1.3 in transit. LATAM-based servers.</div></div>
+    </div>
+    <div class="trust-tag">
+      <span data-lang="es">Construido sobre el Suburime Legacy Framework— v2.1, 2026.</span>
+      <span data-lang="en">Built on the Suburime Legacy Framework — v2.1, 2026.</span>
+      <span>LFPDPPP · GDPR · ISO 27001</span>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="bay" id="precios" data-section="pricing">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow"><span data-lang="es">Planes</span><span data-lang="en">Pricing</span></span>
+      <h2 data-lang="es" style="font-size: 57px">Sin trucos. Implementación en 72 horas.</h2>
+      <h2 data-lang="en">No tricks. 72-hour onboarding.</h2>
+      <p data-lang="es">Onboarding, setup y pago inicial de $3,500 MXN. Después, la mensualidad que se ajuste a tu cartera.</p>
+      <p data-lang="en">One-time $3,500 MXN onboarding. Then the monthly plan that fits your book.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <article class="price-card">
+        <div class="name"><span data-lang="es">Growth</span><span data-lang="en">Growth</span></div>
+        <div>
+          <div class="price">$1,980</div>
+          <div class="per">MXN / <span data-lang="es">mes</span><span data-lang="en">mo</span></div>
+          <div class="per"><span data-lang="es">Pago inicial de $3,500 MXN.</span><span data-lang="en">Upfront payment of $3,500 MXN.</span></div>
+        </div>
+        <p class="muted-c" data-lang="es">Para agentes individuales que quieren dejar de responder a las 22:00.</p>
+        <p class="muted-c" data-lang="en">For solo agents who want to stop replying at 10pm.</p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-lang="es">WhatsApp 24/7 · Respuestas FAQ</span><span data-lang="en">WhatsApp 24/7 · FAQ answers</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-lang="es">Recordatorios de pago y renovación</span><span data-lang="en">Payment & renewal reminders</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-lang="es">Historial · App móvil + Desktop</span><span data-lang="en">History · Mobile + desktop app</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-lang="es">Reporte mensual</span><span data-lang="en">Monthly report</span></li>
+        </ul>
+        <a href="#contact" class="cta"><span data-lang="es">Agendar demo</span><span data-lang="en">Book a demo</span> →</a>
+      </article>
+
+      <article class="price-card feat">
+        <div class="badge-tag"><span data-lang="es">Recomendado</span><span data-lang="en">Recommended</span></div>
+        <div class="name">Pro</div>
+        <div>
+          <div class="price">$4,480</div>
+          <div class="per">MXN / <span data-lang="es">mes</span><span data-lang="en">mo</span></div>
+          <div class="per"><span data-lang="es">Pago inicial de $3,500 MXN.</span><span data-lang="en">Upfront payment of $3,500 MXN.</span></div>
+        </div>
+        <p class="muted-c" data-lang="es">Para equipos que quieren ver — y operar — toda la cartera desde un panel.</p>
+        <p class="muted-c" data-lang="en">For teams that want to see — and run — the whole book from one panel.</p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-lang="es">Todo lo de Básico</span><span data-lang="en">Everything in Basic</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-lang="es">Panel CRM completo</span><span data-lang="en">Full CRM panel</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-lang="es">Análisis y recomendaciones</span><span data-lang="en">Analytics & recommendations</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-lang="es">Insights estratégicos</span><span data-lang="en">Strategic insights</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-lang="es">Soporte prioritario WhatsApp</span><span data-lang="en">Priority WhatsApp support</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-lang="es">Reuniones mensuales de optimización</span><span data-lang="en">Monthly optimization calls</span></li>
+        </ul>
+        <a href="#contact" class="cta"><span data-lang="es">Agendar demo</span><span data-lang="en">Book a demo</span> →</a>
+      </article>
+
+      <article class="price-card">
+        <div class="name">Enterprise</div>
+        <div>
+          <div class="price"><span data-lang="es">A medida</span><span data-lang="en">Custom</span></div>
+          <div class="per"><span data-lang="es">Hablar con ventas</span><span data-lang="en">Talk to sales</span></div>
+        </div>
+        <p class="muted-c" data-lang="es">Para corredurías y carteras consolidadas que necesitan infraestructura propia.</p>
+        <p class="muted-c" data-lang="en">For brokerages and consolidated books that need dedicated infrastructure.</p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-lang="es">Todo lo de Pro</span><span data-lang="en">Everything in Pro</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-lang="es">Servidores dedicados</span><span data-lang="en">Dedicated servers</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-lang="es">Integración Azure / AWS / GCP</span><span data-lang="en">Azure / AWS / GCP integration</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-lang="es">Account manager dedicado</span><span data-lang="en">Dedicated account manager</span></li>
+        </ul>
+        <a href="#contact" class="cta"><span data-lang="es">Hablar con ventas</span><span data-lang="en">Talk to sales</span> →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="bay" id="soporte" data-section="faq" style="border-top: 1px solid var(--line);">
+  <div class="container" style="max-width: 1080px;">
+    <div class="section-head">
+      <span class="eyebrow"><span data-lang="es">Preguntas frecuentes</span><span data-lang="en">Frequently asked</span></span>
+      <h2 data-lang="es" style="font-size: 57px">Antes de agendar la demo.</h2>
+      <h2 data-lang="en">Before you book the demo.</h2>
+    </div>
+
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>
+          <span class="axis">Onboarding</span>
+          <span class="q" data-lang="es">¿Cuánto tarda implementar Myntia?</span>
+          <span class="q" data-lang="en">How long does it take to implement Myntia?</span>
+          <span class="toggle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </summary>
+        <div class="a" data-lang="es">72 horas. Incluye onboarding completo, configuración personalizada, integración con WhatsApp Business + Google Mail + Calendar y una semana de prueba antes del primer cobro. Si la prueba no convence, no continúa.</div>
+        <div class="a" data-lang="en">72 hours. Includes complete onboarding, custom configuration, integration with WhatsApp Business + Google Mail + Calendar, and a trial week before the first charge. If the trial doesn't convince you, it doesn't continue.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span class="axis"><span data-lang="es">Integraciones</span><span data-lang="en">Integrations</span></span>
+          <span class="q" data-lang="es">¿Con qué herramientas se integra Myntia?</span>
+          <span class="q" data-lang="en">What tools does Myntia integrate with?</span>
+          <span class="toggle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </summary>
+        <div class="a" data-lang="es">Nativamente: WhatsApp Business, Google Workspace (Mail + Calendar), Microsoft 365. CRMs soportados: HubSpot, Pipedrive, Zoho. Plan Enterprise: integraciones a medida con sistemas propietarios o legados sobre Azure, AWS o Google Cloud.</div>
+        <div class="a" data-lang="en">Natively: WhatsApp Business, Google Workspace (Mail + Calendar), Microsoft 365. Supported CRMs: HubSpot, Pipedrive, Zoho. Enterprise plan: custom integrations with proprietary or legacy systems on Azure, AWS, or Google Cloud.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span class="axis"><span data-lang="es">Seguridad</span><span data-lang="en">Security</span></span>
+          <span class="q" data-lang="es">¿Cómo protegen los datos de mis clientes?</span>
+          <span class="q" data-lang="en">How do you protect my clients' data?</span>
+          <span class="toggle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </summary>
+        <div class="a" data-lang="es">Cifrado en tránsito (TLS 1.3) y en reposo (AES-256). Servidores en LATAM, cumplimiento LFPDPPP (México) y GDPR. No compartimos datos con terceros. Nunca usamos tus conversaciones para entrenar modelos. Enterprise: infraestructura dedicada y aislada.</div>
+        <div class="a" data-lang="en">Encryption in transit (TLS 1.3) and at rest (AES-256). LATAM-based servers, compliant with LFPDPPP (Mexico) and GDPR. We don't share data with third parties. We never use your conversations to train models. Enterprise: dedicated, isolated infrastructure.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span class="axis"><span data-lang="es">Precios</span><span data-lang="en">Pricing</span></span>
+          <span class="q" data-lang="es">¿La mensualidad incluye onboarding?</span>
+          <span class="q" data-lang="en">Does the monthly fee include onboarding?</span>
+          <span class="toggle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </summary>
+        <div class="a" data-lang="es">No. El onboarding es un pago único de $3,500 USD que cubre setup, configuración personalizada, integraciones y la semana de prueba. Después eliges el plan mensual que se ajusta a tu cartera. Pagos anuales tienen 10% de descuento.</div>
+        <div class="a" data-lang="en">No. Onboarding is a one-time $3,500 USD payment covering setup, custom configuration, integrations and the trial week. After that, you pick the monthly plan that fits your book. Annual payments get a 10% discount.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span class="axis"><span data-lang="es">Soporte</span><span data-lang="en">Support</span></span>
+          <span class="q" data-lang="es">¿Qué soporte recibo después del lanzamiento?</span>
+          <span class="q" data-lang="en">What support do I get after launch?</span>
+          <span class="toggle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </summary>
+        <div class="a" data-lang="es">Básico: soporte por email, respuesta en 24 horas. Pro: soporte WhatsApp prioritario + reuniones mensuales de optimización con tu success manager. Enterprise: account manager dedicado y SLA de 4 horas en horario laboral.</div>
+        <div class="a" data-lang="en">Basic: email support, response within 24 hours. Pro: priority WhatsApp support + monthly optimization calls with your success manager. Enterprise: dedicated account manager and 4-hour SLA during business hours.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="contact" data-section="finalCta">
+  <div class="container">
+    <span class="eyebrow"><span data-lang="es">¿ESTAS DECIDIDO A EMPEZAR?</span><span data-lang="en">ARE YOU REEADY TO GET STARTED?</span></span>
+    <h2 data-lang="es">
+      <span class="dim">Tranquilidad estructural.</span>
+      <span class="ac">Para que tu negocio respire.</span>
+    </h2>
+    <h2 data-lang="en">
+      <span class="dim">Structural calm.</span>
+      <span class="ac">So your business can breathe.</span>
+    </h2>
+    <p data-lang="es">72 horas de onboarding. Una semana de prueba. Después, tu día de vuelta.</p>
+    <p data-lang="en">72 hours of onboarding. One trial week. After that, your day is yours again.</p>
+    <div class="ctas">
+      <a href="mailto:hola@myntia.com" class="btn-primary">
+        <span data-lang="es">Agendar demo</span><span data-lang="en">Book a demo</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+      <a href="#producto" class="btn-ghost">
+        <span data-lang="es">Hablar con ventas</span><span data-lang="en">Talk to sales</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <svg class="lock" viewBox="0 0 1080 530.91" fill="currentColor" aria-label="Myntia">
+          <g transform="translate(0,0)">
+            <path d="M209.99,81.93S40.23,208.85,40.23,302.61c0,75.31,49.05,106.31,116.95,115.59,16.29,2.23,31.49,9.45,43.12,21.08l9.7,9.7,9.7-9.7c11.63-11.63,26.83-18.85,43.12-21.08,67.89-9.28,116.95-40.28,116.95-115.59,0-93.76-169.77-220.67-169.77-220.67ZM209.99,381.9l-5.88-5.88c-7.06-7.05-16.28-11.44-26.16-12.79-41.2-5.63-70.96-24.44-70.96-70.14,0-56.89,103.01-133.9,103.01-133.9v222.71ZM267.41,326.56c-8.52,0-15.43-16.29-15.43-36.38s6.91-36.38,15.43-36.38,15.43,16.29,15.43,36.38-6.91,36.38-15.43,36.38Z"/>
+            <ellipse cx="162.24" cy="290.18" rx="15.43" ry="36.38"/>
+            <path d="M613.42,238.25c0-17.34-8.99-30.18-26.65-30.18-12.84,0-25.36,6.1-37.24,20.87-2.89-12.52-11.24-20.87-25.68-20.87-12.84,0-23.76,9.63-33.39,23.75l3.85-20.55h-37.88l-33.39,172.08h37.88l23.76-121.67c2.25-11.88,8.67-19.59,16.37-19.59,6.1,0,9.31,4.5,9.31,11.88,0,3.85-.64,7.39-1.93,14.45l-22.47,114.93h37.88l23.76-121.67c2.25-11.88,8.67-19.59,16.37-19.59,6.1,0,9.31,4.5,9.31,11.88,0,3.85-.64,7.39-1.93,14.45l-22.47,114.93h37.88l24.72-127.13c1.28-7.38,1.92-12.2,1.92-17.97Z"/>
+            <path d="M786.47,208.07c-15.09,0-23.76,10.59-30.5,23.75v-20.55h-62.92l-37.56,101.13,3.21-101.13h-37.88l3.21,167.27-19.59,46.55h36.6l77.05-185.26v143.52h37.88v-121.67c0-12.52,5.46-19.59,13.16-19.59s12.52,7.07,12.52,19.59v121.67h37.88v-130.34c0-26.33-11.24-44.95-33.07-44.95Z"/>
+            <path d="M870.91,167.3h-37.88v43.98h-10.27v30.82h10.27v111.73c0,26.01,17.34,31.78,35.31,31.78,7.71,0,16.69-2.57,22.47-5.77v-30.18c-3.21,1.28-6.42,1.93-9.31,1.93-6.74,0-10.59-2.89-10.59-10.59v-98.89h20.22v-30.82h-20.22v-43.98Z"/>
+            <rect x="897.23" y="167.3" width="38.53" height="27.61"/>
+            <rect x="897.56" y="211.28" width="37.88" height="172.08"/>
+            <path d="M1024.36,223.16c-9.31-9.31-21.83-13.8-40.45-13.8-9.63,0-22.79,2.25-34.35,7.38v35.96c8.35-4.17,18.62-8.03,28.57-8.03,15.73,0,24.08,9.31,24.08,26.97v10.27c-7.38-4.17-14.77-6.42-22.79-6.42-22.8,0-38.21,16.05-38.21,54.57v5.46c0,31.46,13.49,50.73,32.43,50.73,12.2,0,21.51-7.07,28.25-21.19v18.3h37.88v-114.29c0-20.23-5.14-35.64-15.41-45.91ZM1002.21,338.1c0,10.92-6.42,16.37-12.84,16.37-6.74,0-11.88-5.13-11.88-22.15v-4.49c0-16.37,5.14-22.79,12.84-22.79,3.21,0,8.99,1.93,11.88,3.53v29.53Z"/>
+          </g>
+        </svg>
+        <p class="tag" data-lang="es">La extensión estratégica del agente de seguros.</p>
+        <p class="tag" data-lang="en">The strategic extension of the insurance agent.</p>
+      </div>
+
+      <div class="footer-col">
+        <h5><span data-lang="es">Producto</span><span data-lang="en">Product</span></h5>
+        <a href="#capabilities"><span data-lang="es">Capacidades</span><span data-lang="en">Features</span></a>
+        <a href="#precios"><span data-lang="es">Precios</span><span data-lang="en">Pricing</span></a>
+        <a href="#contact">Demo</a>
+        <a href="#">Changelog</a>
+      </div>
+      <div class="footer-col">
+        <h5><span data-lang="es">Compañía</span><span data-lang="en">Company</span></h5>
+        <a href="#"><span data-lang="es">Nosotros</span><span data-lang="en">About</span></a>
+        <a href="#">Manifesto</a>
+        <a href="#"><span data-lang="es">Trabajo</span><span data-lang="en">Careers</span></a>
+        <a href="#contact"><span data-lang="es">Contacto</span><span data-lang="en">Contact</span></a>
+      </div>
+      <div class="footer-col">
+        <h5><span data-lang="es">Recursos</span><span data-lang="en">Resources</span></h5>
+        <a href="#">Blog</a>
+        <a href="#"><span data-lang="es">Casos</span><span data-lang="en">Cases</span></a>
+        <a href="#soporte"><span data-lang="es">Soporte</span><span data-lang="en">Support</span></a>
+        <a href="#">Status</a>
+      </div>
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <a href="#"><span data-lang="es">Términos</span><span data-lang="en">Terms</span></a>
+        <a href="#"><span data-lang="es">Privacidad</span><span data-lang="en">Privacy</span></a>
+        <a href="#">Cookies</a>
+        <a href="#">GDPR</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Myntia™ · Suburime Legacy Framework · myntia.com · John 1.17</span>
+      <span>hola@myntia.com</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+
+<!-- Panel editor (tweaks) removido de producción -->
+</body>
+</html>
